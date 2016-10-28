@@ -22,7 +22,7 @@ verify(() -> {
     someOtherMock.call(value);
 ```
 
-Comprehensive feedback
+### Comprehensive feedback
 Comprehensive feedback helps you understand where it went wrong:
 
 ```
@@ -35,3 +35,5 @@ The observed calls were:
 Expected calls:
 --- 2. MockSomeOtherClass@1822971466.call(output of 1)
 ```
+
+I'm currently working on a step by step tutorial on how to use wildmock in your own projects.
