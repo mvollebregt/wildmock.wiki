@@ -1,5 +1,6 @@
-Wildmock is a mocking framework for Java.
+Wildmock is a mocking framework for Java. Features are:
 
+### Input wildcards
 Input wildcards enable you to match method arguments with plain boolean expressions:
 
 ```java
@@ -9,11 +10,26 @@ when(a -> someMock.absolute(a), Integer.class).
                 then(a -> -a);
 ```
 
-Output wildcards enable you to check the usage of return values in subsequent method calls:
+### Output wildcards
+Output wildcards enable you to easily check the usage of return values in subsequent method calls:
 
 ```java
 // verify that the output of the first method is passed into the second method
         verify(() -> {
             String value = someMock.getValue();
             someOtherMock.call(value);
+```
+
+Comprehensive feedback
+Comprehensive feedback helps you understand where it went wrong:
+
+```
+The expected call sequence in the verify clause was not observed.
+
+The observed calls were:
+1. MockSomeClass@404214852.getValue()
+--- 2. MockSomeOtherClass@1822971466.call(wildmock!)
+
+Expected calls:
+--- 2. MockSomeOtherClass@1822971466.call(output of 1)
 ```
