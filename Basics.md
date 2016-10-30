@@ -28,4 +28,4 @@ reportService.setSalesRepository(salesRepository);
 
 Now, each time the ReportService in the test calls a method on the SalesRepository, the mock for the SalesRepository is used instead of the real implementation. This allows us to intercept method calls, preprogram specific behaviour for each test case and verify which methods on the SalesRepository were called by the ReportService.
 
-Want to know how you can verify the calls that were made on a mock? The read on in [[Verifying]].
+Want to know how you can verify the calls that were made on a mock? The read on in [[Verifying Calls]].
